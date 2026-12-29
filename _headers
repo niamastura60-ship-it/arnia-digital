@@ -1,0 +1,6 @@
+/fon/*
+  Cache-Control: public, max-age=2592000
+/three.module.min.js
+  Cache-Control: public, max-age=604800
+/ikon-*
+  Cache-Control: public, max-age=86400
