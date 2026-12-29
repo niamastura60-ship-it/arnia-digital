@@ -2,7 +2,7 @@
 
 Game 3D dalam pelayar untuk belajar membuat 45 kuih tradisional Melayu, lengkap dengan resepi dan sukatan.
 
-**Main di sini:** https://niamastura60-ship-it.github.io/arnia-digital/
+**Main di sini:** https://air-tangan.pages.dev/
 
 - Tiada apa perlu dipasang. Buka dalam Safari, Chrome atau Edge.
 - iPad dan iPhone perlu iPadOS atau iOS 15 ke atas.
