@@ -47,10 +47,15 @@ a{color:var(--emas)}:focus-visible{outline:3px solid #fff;outline-offset:3px;bor
 #muat svg.b{width:min(44vw,210px);height:auto;filter:drop-shadow(0 0 26px rgba(245,198,92,.45));animation:pusing 26s linear infinite}@keyframes pusing{to{transform:rotate(360deg)}}
 .logo{font:italic 900 clamp(52px,12vw,116px)/.88 Kufam,sans-serif;letter-spacing:-.02em;background:linear-gradient(180deg,#fffbe6 8%,#ffd978 42%,#c9801f 62%,#ffe9a4 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5a2c05) drop-shadow(0 10px 22px rgba(0,0,0,.6));padding:.04em .08em .1em}
 #muat .j{width:min(82vw,420px);height:14px;background:#02130f;border:1.5px solid var(--emas2);transform:skewX(-20deg);padding:2px}#muat .j i{display:block;height:100%;width:3%;background:linear-gradient(90deg,#e08b22,#ffe59a);transition:width .3s}
-#muat p{max-width:46ch;color:#dcebe0;min-height:3em}#muat .g{color:#ffd0b8}
+#muat p{max-width:46ch;color:#dcebe0;min-height:3em}#muat .g{color:#ffd0b8}#muat p.g{max-width:52ch}
 </style>
 <div id="muat"><svg class="b" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="#f5c65c"><g id="kl"></g><circle r="13"/></g></svg><div class="logo">Air Tangan</div><div class="j"><i id="bar0"></i></div><p id="petua0">Menyalakan dapur. Game ini dimainkan terus di laman web, tiada apa perlu dipasang.</p></div>
-<script>{let s='';for(let i=0;i<8;i++)s+='<path transform="rotate('+i*45+')" d="M0 -22C26 -40 24 -78 0 -96C-24 -78 -26 -40 0 -22Z M0 -80C5 -70 5 -56 0 -46C-5 -56 -5 -70 0 -80Z" fill-rule="evenodd"/>';document.getElementById('kl').innerHTML=s;setTimeout(function(){if(!window.__mula)document.getElementById('petua0').innerHTML='<span class="g">Pelayar ini terlalu lama untuk game 3D ini. iPad dan iPhone perlu sekurang-kurangnya iOS atau iPadOS 15. Anda juga boleh buka link yang sama di telefon atau komputer lain.</span>'},9000)}</script>
+<script>{let s='';for(let i=0;i<8;i++)s+='<path transform="rotate('+i*45+')" d="M0 -22C26 -40 24 -78 0 -96C-24 -78 -26 -40 0 -22Z M0 -80C5 -70 5 -56 0 -46C-5 -56 -5 -70 0 -80Z" fill-rule="evenodd"/>';document.getElementById('kl').innerHTML=s}
+// Jika game gagal dibuka, beritahu sebabnya di skrin muat
+window.gagal=function(m){var t=document.getElementById('muat'),e=document.getElementById('petua0');if(window.__gagal||t.classList.contains('tamat'))return;window.__gagal=1;m=String(m||'tidak diketahui');var w=/webgl|context/i.test(m),v=(navigator.userAgent.match(/Version\/[\d.]+|Chrome\/[\d.]+/)||[''])[0];e.className='g';e.style.userSelect=e.style.webkitUserSelect='text';e.textContent=(w?'Grafik 3D dimatikan pada peranti ini. Di iPad, buka Settings, Privacy & Security, kemudian matikan Lockdown Mode dan cuba semula dalam Safari.':'Game tidak dapat dibuka pada pelayar ini.')+' Jika masih gagal, hantar gambar skrin ini. Sebab: '+m.slice(0,160)+' '+v};
+addEventListener('error',function(e){if(e.message)gagal(e.message)});
+addEventListener('unhandledrejection',function(e){gagal(e.reason&&e.reason.message||e.reason)});
+setTimeout(function(){if(!window.__mula)gagal('pelayar terlalu lama, perlukan iOS atau iPadOS 15 ke atas')},9000);</script>
 <style>
 .atas{display:flex;align-items:center;gap:12px;justify-content:space-between}
 .kn{display:flex;gap:8px;flex:none}claude-share{display:block}.pangkat{text-shadow:0 1px 5px rgba(0,10,8,.95),0 0 2px rgba(0,10,8,.9);display:flex;align-items:center;gap:12px;text-align:left;pointer-events:auto}
@@ -1897,6 +1902,6 @@ let rz;const ubah=()=>{clearTimeout(rz);rz=setTimeout(()=>{resize();susunAtur(sk
 // iPad boleh membuang memori grafik: mulakan semula pada kualiti lebih ringan, kemajuan memasak kekal
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();let n=1;try{n=+(sessionStorage.getItem('at.hilang')||0)+1;sessionStorage.setItem('at.hilang',n)}catch(_){}if(n>3){maklum('Memori grafik penuh. Tutup beberapa tab, kemudian muat semula halaman ini.',12000);return}if(!document.hidden){S.set.q=Math.max(0,Q.lv-1);simpan()}maklum('Memuat semula dapur 3D',6000);setTimeout(()=>location.reload(),900)});
 addEventListener('visibilitychange',()=>{if(document.hidden)Au.ctx?.suspend?.();else{lastT=performance.now();if(Au.ctx&&Au.on)Au.ctx.resume?.()}});
-mula().catch(e=>{console.error(e);$('#petua0').innerHTML='<span class="g">Dapur 3D tidak dapat dibuka. iPad dan iPhone perlu iOS atau iPadOS 15 ke atas. Di komputer, hidupkan pecutan perkakasan (WebGL 2) atau cuba Chrome, Edge atau Safari.</span>'});
+mula().catch(e=>{console.error(e);window.__gagal=0;gagal(e&&e.message)});
 
 </script></body></html>
