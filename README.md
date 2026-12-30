@@ -1,6 +1,6 @@
 # Air Tangan
 
-Game 3D dalam pelayar untuk belajar membuat 45 kuih tradisional Melayu, lengkap dengan resepi dan sukatan.
+Game 3D dalam pelayar untuk belajar membuat 60 kuih tradisional Melayu, lengkap dengan resepi dan sukatan. Kuih yang siap boleh dijual di gerai sendiri: layan pelanggan, kira harga, pulangkan baki dan kira untung.
 
 **Main di sini:** https://air-tangan.pages.dev/
 
