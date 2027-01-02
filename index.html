@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Kad Kahwin Digital</title>
+<meta name="description" content="Halaman pameran tiga kad kahwin digital interaktif: Royal Elegance, Enchanted Garden dan Modern Luxury. Tiga pintu bergerak; taip nama pengantin dan nama itu muncul pada setiap reka bentuk, kemudian buka kad penuh. Showroom of digital wedding invitation templates.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kad Kahwin Digital">
+<meta property="og:description" content="Tiga reka bentuk kad kahwin digital: Royal Elegance, Enchanted Garden dan Modern Luxury. Taip nama pengantin dan buka kadnya.">
+<meta property="og:url" content="https://kadkahwin-digital.pages.dev/">
+<meta property="og:image" content="https://kadkahwin-digital.pages.dev/assets/pratonton.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top">
+  <p class="brand" data-s="brand"></p>
+  <h1 data-s="headline"></h1>
+  <form id="names" autocomplete="off">
+    <p class="intro" data-s="intro"></p>
+    <label for="in-bride">Pengantin perempuan<input id="in-bride" type="text" maxlength="14" enterkeyhint="done"></label>
+    <label for="in-groom">Pengantin lelaki<input id="in-groom" type="text" maxlength="14" enterkeyhint="done"></label>
+  </form>
+</header>
+
+<main>
+  <div class="doors" id="doors"></div>
+  <div id="bands"></div>
+  <section class="includes"><h2 data-s="includesTitle"></h2><dl id="includes"></dl></section>
+</main>
+<footer><p class="brand" data-s="brand"></p><p data-s="footnote"></p></footer>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Kad penuh" hidden>
+  <div class="bar"><button type="button" id="close">Tutup</button><p id="v-name"></p><button type="button" id="size" aria-pressed="false">Skrin penuh</button></div>
+  <div class="frame" id="frame"></div>
+</div>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="site.config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
